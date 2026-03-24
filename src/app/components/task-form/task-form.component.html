@@ -1,0 +1,48 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" [ngClass]="{ invalid: form.get('title')?.touched && form.get('title')?.invalid }" />
+    <small *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">Title is required.</small>
+    <small *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">Minimum 3 characters.</small>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" rows="4" formControlName="description" [ngClass]="{ invalid: form.get('description')?.touched && form.get('description')?.invalid }"></textarea>
+    <small *ngIf="form.get('description')?.touched && form.get('description')?.hasError('required')">Description is required.</small>
+    <small *ngIf="form.get('description')?.touched && form.get('description')?.hasError('minlength')">Minimum 10 characters.</small>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="priority">Priority</label>
+      <select id="priority" formControlName="priority">
+        <option *ngFor="let level of priorities" [value]="level">{{ level | titlecase }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="dueDate">Due Date</label>
+      <input id="dueDate" type="date" formControlName="dueDate" />
+      <small *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('futureDate')">Choose a future date.</small>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="tagInput">Tags</label>
+    <div class="tag-input">
+      <input id="tagInput" #tagInput type="text" placeholder="Add a tag" />
+      <button type="button" (click)="addTag(tagInput)">Add</button>
+    </div>
+    <div class="tag-list" *ngIf="tags.controls.length > 0">
+      <span class="tag" *ngFor="let tag of tags.controls; let i = index">
+        {{ tag.value }}
+        <button type="button" (click)="removeTag(i)">x</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid">Save Task</button>
+    <button type="button" class="ghost" (click)="cancel()">Cancel</button>
+  </div>
+</form>

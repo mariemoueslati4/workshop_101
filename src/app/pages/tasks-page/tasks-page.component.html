@@ -1,0 +1,24 @@
+<section class="tasks-page">
+  <div class="page-header">
+    <div>
+      <h2>Task Overview</h2>
+      <p>Manage your tasks, priorities, and due dates.</p>
+    </div>
+    <button type="button" (click)="toggleForm()">
+      {{ showForm ? 'Close Form' : 'Add Task' }}
+    </button>
+  </div>
+
+  <div class="status" *ngIf="(loading$ | async)">Loading tasks...</div>
+  <div class="status error" *ngIf="(error$ | async) as error">{{ error }}</div>
+
+  <app-task-form
+    *ngIf="showForm"
+    (formSubmitted)="addTask($event)"
+    (formCancelled)="toggleForm()"
+  ></app-task-form>
+
+  <ng-container *ngIf="(tasks$ | async) as tasks">
+    <app-task-list [tasks]="tasks" (taskStatusChanged)="updateStatus($event)"></app-task-list>
+  </ng-container>
+</section>

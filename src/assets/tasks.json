@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "Plan sprint tasks",
+    "description": "Break down the workshop build into clear deliverables.",
+    "priority": "high",
+    "dueDate": "2026-03-30",
+    "completed": false,
+    "tags": ["planning", "workshop"]
+  },
+  {
+    "id": 2,
+    "title": "Draft UI components",
+    "description": "Sketch the layout for the task list and detail pages.",
+    "priority": "medium",
+    "dueDate": "2026-04-02",
+    "completed": false,
+    "tags": ["ui", "design"]
+  },
+  {
+    "id": 3,
+    "title": "Review accessibility",
+    "description": "Ensure buttons and forms meet accessibility guidelines.",
+    "priority": "low",
+    "dueDate": "2026-04-05",
+    "completed": true,
+    "tags": ["a11y"]
+  }
+]

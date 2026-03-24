@@ -1,0 +1,17 @@
+<header class="app-header">
+  <div class="brand">
+    <span class="logo">TM</span>
+    <h1>{{ appTitle }}</h1>
+  </div>
+  <nav class="nav">
+    <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="app-footer">
+  <span>Built for the Angular workshop</span>
+</footer>

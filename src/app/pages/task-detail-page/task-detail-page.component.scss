@@ -1,0 +1,68 @@
+.detail-page {
+  display: grid;
+  gap: 1.2rem;
+  background: #ffffff;
+  padding: 1.8rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.back {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.meta {
+  color: #6b7280;
+}
+
+.status {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.status.done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.description {
+  color: #374151;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  color: #4f46e5;
+}
+
+.edit {
+  justify-self: flex-start;
+  background: #111827;
+  color: #f9fafb;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.status.error {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}

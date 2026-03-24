@@ -1,0 +1,18 @@
+.edit-page {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.back {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.status.error {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}

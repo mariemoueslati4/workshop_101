@@ -1,0 +1,25 @@
+<article class="task-card" [ngClass]="{ completed: task.completed }">
+  <header>
+    <div>
+      <h3>{{ task.title }}</h3>
+      <p class="meta">Due: {{ task.dueDate | date: 'mediumDate' }}</p>
+    </div>
+    <span
+      class="badge"
+      [ngClass]="task.priority"
+      [ngStyle]="{ 'border-color': task.priority === 'high' ? '#ef4444' : '' }"
+    >
+      {{ task.priority | titlecase }}
+    </span>
+  </header>
+
+  <p class="description">{{ task.description }}</p>
+
+  <div class="tags" *ngIf="task.tags.length > 0">
+    <span *ngFor="let tag of task.tags">#{{ tag }}</span>
+  </div>
+
+  <button type="button" (click)="toggleComplete()" [disabled]="false">
+    {{ task.completed ? 'Mark Incomplete' : 'Mark Complete' }}
+  </button>
+</article>

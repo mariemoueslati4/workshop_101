@@ -1,0 +1,27 @@
+<section class="detail-page">
+  <a class="back" routerLink="/tasks">? Back to tasks</a>
+
+  <ng-container *ngIf="task$ | async as task; else notFound">
+    <header>
+      <div>
+        <h2>{{ task.title }}</h2>
+        <p class="meta">Due {{ task.dueDate | date: 'longDate' }}</p>
+      </div>
+      <span class="status" [ngClass]="{ done: task.completed }">
+        {{ task.completed ? 'Completed' : 'In Progress' }}
+      </span>
+    </header>
+
+    <p class="description">{{ task.description }}</p>
+
+    <div class="tags" *ngIf="task.tags.length > 0">
+      <span *ngFor="let tag of task.tags">#{{ tag }}</span>
+    </div>
+
+    <a class="edit" [routerLink]="['/tasks', task.id, 'edit']">Edit Task</a>
+  </ng-container>
+
+  <ng-template #notFound>
+    <p class="status error">Task not found.</p>
+  </ng-template>
+</section>

@@ -1,0 +1,30 @@
+<section class="task-list">
+  <div class="list-header">
+    <div>
+      <h2>Tasks</h2>
+      <p class="subtitle">Track your work and stay on schedule.</p>
+    </div>
+    <input
+      type="text"
+      placeholder="Search tasks"
+      [(ngModel)]="filterText"
+      [ngStyle]="{ borderColor: filterText ? '#22c55e' : '#e5e7eb' }"
+    />
+  </div>
+
+  <div *ngIf="filteredTasks.length === 0" class="empty" [ngClass]="{ active: filterText }">
+    <p>No tasks match your search.</p>
+  </div>
+
+  <div class="grid" *ngIf="filteredTasks.length > 0">
+    <app-task-card
+      *ngFor="let task of filteredTasks; trackBy: trackById"
+      [task]="task"
+      (statusChanged)="onStatusChanged($event)"
+    ></app-task-card>
+  </div>
+
+  <div class="links" *ngIf="filteredTasks.length > 0">
+    <a [routerLink]="['/tasks', filteredTasks[0].id]">View first task</a>
+  </div>
+</section>

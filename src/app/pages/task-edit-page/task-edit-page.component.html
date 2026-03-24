@@ -1,0 +1,12 @@
+<section class="edit-page">
+  <a class="back" routerLink="/tasks">? Back to tasks</a>
+
+  <ng-container *ngIf="task$ | async as task; else notFound">
+    <h2>Edit Task</h2>
+    <app-task-form [task]="task" (formSubmitted)="save($event)" (formCancelled)="cancel()"></app-task-form>
+  </ng-container>
+
+  <ng-template #notFound>
+    <p class="status error">Task not found.</p>
+  </ng-template>
+</section>
